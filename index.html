@@ -147,10 +147,10 @@ body.home.top.cut header{text-shadow:0 0 14px rgba(0,0,0,.35)}
 .b-h h3{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .b-h p{font-size:14px;color:var(--sub)}
 .b-full{margin:0 calc(var(--pad) * -1)}
-.b-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px);align-items:start}
-.b-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);align-items:start}
-.b-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.1vw,16px);align-items:start}
-.b-five{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1vw,14px);align-items:start}
+.b-pair,.b-trio,.b-quad,.b-five{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,20px)}
+.b-quad,.b-five{gap:clamp(8px,1.1vw,16px)}
+.b-pair>*,.b-trio>*,.b-quad>*,.b-five>*{flex:var(--r,1) 1 0;min-width:0;width:100%}
+/* equal-height rows: --r is set by fitRows() */
 .b-grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:860px;margin:0 auto;width:100%}
 .b-grid9 img{aspect-ratio:4/5;object-fit:cover}
 .b-tall{display:flex;justify-content:center;background:var(--soft);padding:clamp(20px,4vw,56px) 0}
@@ -208,7 +208,7 @@ footer .big:hover{border-color:var(--ink)}
   .w-info{position:static}
   .w-hero{order:-1;margin:0 calc(var(--pad) * -1)}
   .b-stats{grid-template-columns:1fr 1fr}
-  .b-trio,.b-quad,.b-five{grid-template-columns:1fr 1fr}
+  .b-trio,.b-quad,.b-five{display:grid;grid-template-columns:1fr 1fr} .b-trio>*,.b-quad>*,.b-five>*{aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
   .about{display:block}
   .about .ph{max-width:360px;margin-bottom:40px}
   .tl div{grid-template-columns:1fr;gap:2px}
@@ -222,7 +222,7 @@ footer .big:hover{border-color:var(--ink)}
   <nav>
     <a href="#/index" data-n="index">WORK</a>
     <a href="#/about" data-n="about">ABOUT</a>
-    <a href="mailto:contact@sjsilverworks.com">CONTACT</a>
+    <a href="mailto:juni0374@naver.com">CONTACT</a>
   </nav>
 </header>
 
@@ -231,7 +231,7 @@ footer .big:hover{border-color:var(--ink)}
 
 <footer>
   <p class="cap">Contact — 정규직 · 프리랜서 모두 열려 있어요</p>
-  <a class="big" href="mailto:contact@sjsilverworks.com">contact@sjsilverworks.com</a>
+  <a class="big" href="mailto:juni0374@naver.com">juni0374@naver.com</a>
   <div class="fbot">
     <span>© 2026 신주은 SHIN JUEUN</span>
     <a href="https://www.instagram.com/silver_s.j/" target="_blank" rel="noopener">Instagram @silver_s.j ↗</a>
@@ -602,10 +602,10 @@ const WORKS = [
   },
   {
     id:'yuhee', group:'free', cat:'ai', year:'2026',
-    title:'유희 AI 룩북', en:'YUHEE',
+    title:'유희 AI 룩북', en:'YOUHEE',
     deck:'브랜드가 준 제품 이미지와 톤앤매너 가이드를 바탕으로 AI 모델 착장컷을 만들었습니다.',
-    client:'YUHEE', season:'2026', role:'AI 모델 · 착장컷 제작 · 보정', tools:'Higgsfield · Photoshop',
-    cover:'yuhee-3.jpg', hero:{img:'yuhee-3.jpg'}, shop:[],
+    client:'YOUHEE', season:'2026', role:'AI 모델 · 착장컷 제작 · 보정', tools:'Higgsfield · Photoshop',
+    cover:'yuhee-3.jpg', hero:{img:'yuhee-3.jpg'}, shop:[{t:'YOUHEE MODE 래글런 롱슬리브', s:'무신사', opts:[['퍼플',P(7323113)],['멜란지 그레이',P(7323115)]]}],
     blocks:[
       {pair:['yuhee-1.jpg','yuhee-2.jpg']},
       {quad:['yuhee-4.jpg','yuhee-5.jpg','yuhee-6.jpg','yuhee-7.jpg']}
@@ -813,7 +813,7 @@ function home(){
       <b>신주은 Shin Jueun</b>
       AI Visual & Graphic Designer<br>
       현재 NIGHTWORKDEPT<br>
-      <a href="mailto:contact@sjsilverworks.com">contact@sjsilverworks.com</a>
+      <a href="mailto:juni0374@naver.com">juni0374@naver.com</a>
     </div>
   </section>
   <div class="sec-head"><span class="cap">Selected Work</span><a class="cap" href="#/index">전체 ${WORKS.length}개 보기 →</a></div>
@@ -839,7 +839,7 @@ function home(){
 function motionHTML(m){
   return `<a class="mv"${m.ar ? ` style="--ar:${(m.ar.split('/')[0] / m.ar.split('/')[1]).toFixed(4)}"` : ''} href="#/w/${m.id}"><div class="f"><video${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''} src="${m.f}.mp4" poster="${m.f}-poster.jpg" muted loop playsinline preload="none"></video></div><div class="t"><b>${esc(m.t)}</b><span>${m.d}</span></div></a>`;
 }
-let vio;
+function fitRows(){ document.querySelectorAll('.b-pair>*,.b-trio>*,.b-quad>*,.b-five>*').forEach(el => { const set = () => { const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight; if (w && h) el.style.setProperty('--r', (w / h).toFixed(4)); }; if (el.tagName === 'IMG') { el.loading = 'eager'; el.complete ? set() : el.addEventListener('load', set, {once:true}); } else { el.readyState >= 1 ? set() : el.addEventListener('loadedmetadata', set, {once:true}); } }); } let vio;
 function playVisible(){
   if (vio) vio.disconnect();
   vio = new IntersectionObserver(es => es.forEach(e => {
@@ -960,7 +960,7 @@ function route(){
   peek.classList.remove('on');
   window.scrollTo(0, 0);
   topState();
-  reveal();
+  reveal(); fitRows();
 }
 window.addEventListener('hashchange', route);
 route();
