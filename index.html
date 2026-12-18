@@ -56,14 +56,13 @@ body.home.top.cut header{text-shadow:0 0 14px rgba(0,0,0,.35)}
 /* ── 홈: AI 영상 ── */
 .motion{padding:clamp(56px,7vw,104px) 0 clamp(24px,3vw,40px)}
 .motion .sec-head{margin-bottom:clamp(20px,2.6vw,36px)}
-.m-wide{display:grid;grid-template-columns:1.6fr .75fr;align-items:start;gap:clamp(10px,1.2vw,18px);padding:0 var(--pad)}
+.m-wide{display:grid;align-items:start;grid-template-columns:var(--cols);gap:clamp(10px,1.2vw,18px);padding:0 var(--pad)}
 .m-row{scroll-padding-left:var(--pad);display:flex;gap:clamp(10px,1.2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(10px,1.2vw,18px) var(--pad) 18px;scrollbar-width:thin}
 .m-row .mv{flex:0 0 clamp(220px,21vw,340px);scroll-snap-align:start}
 .mv{display:block}
 .mv .f{position:relative;background:#111;overflow:hidden}
 .mv video{width:100%;height:auto;display:block}
 .m-wide .mv video{aspect-ratio:16/10;object-fit:cover}
-.m-wide .mv.tall video{aspect-ratio:3/4}
 .m-row .mv video{aspect-ratio:9/16;object-fit:cover}
 .mv .t{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px}
 .mv .t b{font-weight:600}
@@ -191,7 +190,8 @@ footer .big:hover{border-color:var(--ink)}
 .rv.on{opacity:1;transform:none}
 
 @media(max-width:900px){
-  .m-wide{grid-template-columns:1fr}
+  .m-wide{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);-webkit-overflow-scrolling:touch}
+  .m-wide .mv{flex:0 0 calc(var(--ar) * 110vw);scroll-snap-align:start}
   .m-row .mv{flex-basis:62vw}
   .hero-bar .now .role{display:none}
   nav{gap:18px}
@@ -294,14 +294,13 @@ const HERO_SPEED = 2200;   /* 컷이 바뀌는 간격 (1000 = 1초) */
    ②-1 첫 화면 바로 아래 AI 영상 — wide: 가로 영상, 나머지는 세로 릴스
    ============================================================ */
 const MOTION = [
-  {f:'m-alien',   t:'외계인 캐릭터',          d:'2026.09', id:'aliens', wide:true},
-  {f:'m-jidot',   t:'JIDOT ONE DOT 룩북필름', d:'2026.09', id:'jidot',  wide:true, tall:true},
+  {f:'m-puffer',  t:'패딩 릴스',              d:'2026.10', id:'nwd-callout', wide:true, ar:'9/16'},
+  {f:'m-callout', t:'디테일 콜아웃',          d:'2026.12', id:'nwd-callout', wide:true, ar:'4/5'},
+  {f:'m-jidot',   t:'JIDOT ONE DOT 룩북필름', d:'2026.09', id:'jidot',       wide:true, ar:'3/4'},
   {f:'m-main',    t:'26FW 상단고정 메인 릴스', d:'2026.09', id:'launch'},
   {f:'m-gta',     t:'나워뎁 대표로 살아남기',  d:'2026.12', id:'nwd-gta'},
   {f:'m-night',   t:'밤의 콘텐츠',            d:'2026.10', id:'teaser'},
   {f:'m-teaser',  t:'2nd 드롭 티저',          d:'2026.10', id:'teaser'},
-  {f:'m-puffer',  t:'패딩 릴스',              d:'2026.10', id:'nwd-callout'},
-  {f:'m-callout', t:'디테일 콜아웃',          d:'2026.12', id:'nwd-callout'},
   {f:'m-bf',      t:'블랙프라이데이',          d:'2026.11', id:'nwd-bf'},
   {f:'m-binary',  t:'바이너리원 AI 인형',      d:'2026.11', id:'binaryone'}
 ];
@@ -805,7 +804,7 @@ function home(){
   ${trail ? heroTrail() : heroCut()}
   <section class="motion">
     <div class="sec-head"><span class="cap">AI Motion — 직접 만든 AI 영상</span><span class="cap">누르면 작업으로 이동해요</span></div>
-    <div class="m-wide">${MOTION.filter(m => m.wide).map(motionHTML).join('')}</div>
+    <div class="m-wide" style="--cols:${MOTION.filter(m => m.wide).map(m => { const [a,b] = m.ar.split('/'); return (a/b).toFixed(3) + 'fr'; }).join(' ')}">${MOTION.filter(m => m.wide).map(motionHTML).join('')}</div>
     <div class="m-row">${MOTION.filter(m => !m.wide).map(motionHTML).join('')}</div>
   </section>
   <section class="intro">
@@ -838,7 +837,7 @@ function home(){
   topState();
 }
 function motionHTML(m){
-  return `<a class="mv${m.tall ? ' tall' : ''}" href="#/w/${m.id}"><div class="f"><video src="${m.f}.mp4" poster="${m.f}-poster.jpg" muted loop playsinline preload="none"></video></div><div class="t"><b>${esc(m.t)}</b><span>${m.d}</span></div></a>`;
+  return `<a class="mv"${m.ar ? ` style="--ar:${(m.ar.split('/')[0] / m.ar.split('/')[1]).toFixed(4)}"` : ''} href="#/w/${m.id}"><div class="f"><video${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''} src="${m.f}.mp4" poster="${m.f}-poster.jpg" muted loop playsinline preload="none"></video></div><div class="t"><b>${esc(m.t)}</b><span>${m.d}</span></div></a>`;
 }
 let vio;
 function playVisible(){
