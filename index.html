@@ -3,342 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SJ SILVERWORKS — 신주은 포트폴리오</title>
+<title>SHIN JUEUN — Portfolio 2026</title>
 <meta name="description" content="기획부터 생산, AI 콘텐츠까지 혼자 끝내는 디자이너 신주은의 포트폴리오">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bk:#000;--wh:#fff;--g1:#f4f4f4;--g2:#e5e5e5;--g3:#999;--g4:#555;--font:'Space Grotesk','Noto Sans KR',sans-serif}
+:root{
+  --ink:#0b0b0b;--paper:#fff;--mute:#8a8a8a;--line:rgba(0,0,0,.14);
+  --serif:'Instrument Serif','Noto Serif KR',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --pad:clamp(20px,4vw,56px);
+}
 html{scroll-behavior:smooth}
-body{background:var(--wh);color:var(--bk);font-family:var(--font);font-size:14px;line-height:1.6;word-break:keep-all}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+img,video{display:block;width:100%;height:auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
 
-/* 상단 띠배너 */
-.topbar{background:var(--bk);color:var(--wh);text-align:center;font-size:12px;padding:9px 16px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ── 헤더 ── */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
+header a{pointer-events:auto}
+.logo{font-family:var(--mono);font-size:12px;letter-spacing:.22em}
+nav{display:flex;gap:28px}
+nav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;transition:opacity .2s}
+nav a:hover,nav a.on{opacity:1}
 
-/* 헤더 */
-header{position:sticky;top:0;z-index:50;background:var(--wh);border-bottom:1px solid var(--g2)}
-.hd-top{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-size:20px;font-weight:700;letter-spacing:.14em}
-.hd-util{display:flex;gap:20px;font-size:12px;color:var(--g4)}
-.hd-util a:hover{color:var(--bk)}
-.gnb{display:flex;gap:32px;height:48px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.gnb::-webkit-scrollbar{display:none}
-.gnb a{font-size:13px;font-weight:700;letter-spacing:.06em;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
-.gnb a:hover,.gnb a.on{border-color:var(--bk)}
+/* ── 커버 ── */
+.cover{position:relative;height:100svh;min-height:560px;background:var(--ink);color:#fff;overflow:hidden}
+.cover video,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.cover-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:96px var(--pad) var(--pad)}
+.cover-top{display:flex;justify-content:space-between}
+.cover-name{font-family:var(--serif);font-size:clamp(64px,15vw,240px);line-height:.82;letter-spacing:-.02em}
+.cover-name i{font-style:italic}
+.cover-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:20px}
 
-/* 메인 배너 */
-.hero{position:relative;background:var(--bk);color:var(--wh);overflow:hidden}
-.hero img{width:100%;height:clamp(320px,52vw,620px);object-fit:cover;opacity:.55}
-.hero-txt{position:absolute;left:0;right:0;bottom:0;padding:48px 32px;max-width:1280px;margin:0 auto}
-.hero-eye{font-size:12px;letter-spacing:.2em;margin-bottom:14px}
-.hero-h{font-size:clamp(28px,4.6vw,60px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.hero-btns{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+/* ── 인트로 문장 ── */
+.statement{padding:clamp(80px,14vw,200px) var(--pad);display:grid;grid-template-columns:1fr 3fr;gap:32px;border-bottom:1px solid var(--line)}
+.statement p.serif{font-size:clamp(28px,4vw,58px);line-height:1.22;letter-spacing:-.01em}
+.statement p.serif em{font-style:italic}
 
-/* 버튼 */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;font-size:13px;font-weight:700;letter-spacing:.04em;border:1px solid var(--bk);background:var(--bk);color:var(--wh);cursor:pointer;transition:opacity .2s}
-.btn:hover{opacity:.8}
-.btn.line{background:var(--wh);color:var(--bk)}
-.hero .btn{border-color:var(--wh);background:var(--wh);color:var(--bk)}
-.hero .btn.line{background:transparent;color:var(--wh)}
+/* ── 목차(CONTENTS) ── */
+.toc{padding:clamp(64px,9vw,120px) var(--pad)}
+.toc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.toc-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,104px);line-height:.9}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--line);border-radius:99px;transition:all .2s}
+.filters a:hover{border-color:var(--ink)}
+.filters a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:60px 1fr 220px 150px 70px;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:padding .35s ease}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{font-family:var(--serif);font-size:clamp(24px,3vw,42px);line-height:1.1}
+.row .n,.row .b,.row .c,.row .y{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.row .y{text-align:right}
+.row:hover{padding-left:14px}
+.row:hover .t{font-style:italic}
+#peek{position:fixed;z-index:40;width:260px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .25s,transform .25s;background:#eee center/cover no-repeat}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
-/* 카테고리 바로가기 */
-.cat-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--g2);border:1px solid var(--g2);margin:56px 0}
-.cat-tile{background:var(--wh);padding:24px 16px;text-align:center;transition:background .2s,color .2s}
-.cat-tile:hover{background:var(--bk);color:var(--wh)}
-.cat-tile b{display:block;font-size:13px;letter-spacing:.06em}
-.cat-tile span{font-size:12px;color:var(--g3)}
+/* ── 피처 그리드 ── */
+.feature{padding:0 var(--pad) clamp(80px,10vw,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px) clamp(12px,1.6vw,24px)}
+.fig{display:block}
+.fig .img{overflow:hidden;background:#f2f2f2;aspect-ratio:4/5}
+.f-a .img{aspect-ratio:4/3}
+.fig .img img,.fig .img video{width:100%;height:100%;object-fit:cover;object-position:top}
+.fig .img img,.fig .img video{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fig:hover .img img,.fig:hover .img video{transform:scale(1.03)}
+.fig .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.fig .cap .serif{font-size:22px;line-height:1.2}
+.f-a{grid-column:1/8}.f-b{grid-column:9/13;margin-top:22vw}.f-c{grid-column:2/6}.f-d{grid-column:7/13;margin-top:8vw}.f-e{grid-column:1/6;margin-top:4vw}.f-f{grid-column:7/12;margin-top:14vw}
 
-/* 섹션 제목 */
-.sec-h{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 24px;gap:16px}
-.sec-h h2{font-size:24px;font-weight:700;letter-spacing:.04em}
-.sec-h p{font-size:13px;color:var(--g4)}
+/* ── 작업 상세 ── */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero.land{height:100svh;min-height:520px}
+.hero.land img,.hero.land video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.hero.tall{display:flex;justify-content:center;padding:96px var(--pad) var(--pad)}
+.hero.tall video,.hero.tall img{width:auto;max-width:100%;max-height:82svh}
+.hero.type{height:80svh;display:flex;align-items:flex-end;padding:var(--pad)}
+.hero.type .serif{font-size:clamp(56px,10vw,160px);line-height:.88}
+.title{padding:clamp(56px,8vw,112px) var(--pad) 0;display:grid;grid-template-columns:1fr 3fr;gap:32px}
+.title h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,96px);line-height:.95;letter-spacing:-.01em}
+.title .deck{font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.4;margin-top:24px;color:#333}
+.meta{margin:clamp(40px,6vw,80px) var(--pad) 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.meta div{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.meta div span{display:block;margin-bottom:4px}
+.meta div b{font-weight:500;font-size:14px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:28px var(--pad) 0}
+.links a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.links a:hover{font-style:italic}
+.story{padding:clamp(56px,8vw,120px) var(--pad);display:flex;flex-direction:column;gap:clamp(20px,3vw,48px)}
+.b-text{display:grid;grid-template-columns:1fr 3fr;gap:32px}
+.b-text p{font-size:16px;line-height:1.95;max-width:720px;color:#222}
+.b-text p+p{margin-top:14px}
+.b-h{display:grid;grid-template-columns:1fr 3fr;gap:32px;margin-top:clamp(24px,4vw,56px)}
+.b-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.1}
+.b-full{margin:0 calc(var(--pad) * -1)}
+.b-wide{width:100%}
+.b-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:start}
+.b-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);align-items:start}
+.b-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,18px);align-items:start}
+.b-offset{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px)}
+.b-offset .a{grid-column:1/8}.b-offset .b{grid-column:9/13;align-self:end}
+.b-tall{display:flex;justify-content:center;background:var(--ink);padding:clamp(24px,5vw,72px) 0;margin:0 calc(var(--pad) * -1)}
+.b-tall video,.b-tall img{width:auto;max-width:90%;max-height:86svh}
+.b-scroll{max-height:90svh;overflow-y:auto;border:1px solid var(--line);max-width:760px;margin:0 auto;width:100%}
+.b-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.b-stats div{padding:20px 16px 20px 0;border-bottom:1px solid var(--line)}
+.b-stats .serif{font-size:clamp(32px,4vw,56px);line-height:1}
+.b-stats .mono{color:var(--mute);margin-top:8px}
+.figcap{display:block;margin-top:10px;color:var(--mute)}
+.next{display:block;border-top:1px solid var(--ink);padding:clamp(48px,7vw,96px) var(--pad);background:var(--ink);color:#fff}
+.next .serif{font-size:clamp(40px,7vw,112px);line-height:.95;margin-top:16px}
+.next:hover .serif{font-style:italic}
 
-/* 상품(작업) 그리드 */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 20px;margin-bottom:96px}
-.card{cursor:pointer}
-.thumb{position:relative;aspect-ratio:3/4;background:var(--g1);overflow:hidden;margin-bottom:14px}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.card:hover .thumb img{transform:scale(1.04)}
-.thumb .txt-thumb{position:absolute;inset:0;background:var(--bk);color:var(--wh);display:flex;flex-direction:column;justify-content:space-between;padding:20px}
-.thumb .txt-thumb{padding-top:44px}
-.txt-thumb b{font-size:20px;line-height:1.25;letter-spacing:-.01em}
-.txt-thumb span{font-size:11px;letter-spacing:.16em}
-.badge{position:absolute;top:10px;left:10px;background:var(--wh);color:var(--bk);font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:.06em}
-.card .brand{font-size:11px;color:var(--g3);letter-spacing:.08em;margin-bottom:4px}
-.card .ttl{font-size:14px;font-weight:500;margin-bottom:6px}
-.card .meta{font-size:13px;font-weight:700}
+/* ── 페이지 상단(목차/ABOUT) ── */
+.page-top{padding:140px var(--pad) 0}
 
-/* 카테고리 페이지 상단 */
-.crumb{font-size:12px;color:var(--g3);padding:28px 0 8px}
-.crumb a:hover{color:var(--bk)}
-.list-h{font-size:30px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
-.list-desc{color:var(--g4);margin-bottom:28px}
-.list-bar{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--bk);border-bottom:1px solid var(--g2);padding:14px 0;margin-bottom:32px;font-size:13px}
-.subcats{display:flex;gap:8px;flex-wrap:wrap}
-.subcats a{border:1px solid var(--g2);padding:5px 12px;font-size:12px}
-.subcats a.on,.subcats a:hover{border-color:var(--bk);background:var(--bk);color:var(--wh)}
+/* ── ABOUT ── */
+.about{padding:140px var(--pad) clamp(80px,10vw,140px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px)}
+.about h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1;margin-bottom:32px}
+.about p{font-size:16px;line-height:1.95;color:#222;max-width:620px}
+.about p+p{margin-top:14px}
+.tl{margin-top:48px;border-top:1px solid var(--ink)}
+.tl div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl b{font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:32px}
+.tools span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px}
 
-/* 상세페이지 */
-.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:8px 0 64px}
-.gal-main{background:var(--g1);aspect-ratio:1/1;overflow:hidden}
-.gal-main img{width:100%;height:100%;object-fit:contain}
-.gal-main .txt-thumb{position:relative;width:100%;height:100%;background:var(--bk);color:var(--wh);display:flex;flex-direction:column;justify-content:space-between;padding:32px}
-.gal-main .txt-thumb b{font-size:32px}
-.gal-thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.gal-thumbs img{width:72px;height:72px;object-fit:cover;object-position:top;cursor:pointer;border:1px solid transparent;opacity:.6}
-.gal-thumbs img.on{border-color:var(--bk);opacity:1}
-.info .brand{font-size:12px;color:var(--g3);letter-spacing:.1em;margin-bottom:8px}
-.info h1{font-size:26px;font-weight:700;line-height:1.3;margin-bottom:10px}
-.info .sum{color:var(--g4);margin-bottom:24px}
-.spec{width:100%;border-collapse:collapse;border-top:2px solid var(--bk);margin-bottom:28px}
-.spec th,.spec td{border-bottom:1px solid var(--g2);padding:13px 0;text-align:left;vertical-align:top;font-size:13px}
-.spec th{width:96px;color:var(--g3);font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{border:1px solid var(--g2);padding:2px 9px;font-size:12px}
-.info .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.info .btns .btn:only-child{grid-column:1/-1}
-.tabs{display:flex;border-bottom:1px solid var(--g2);margin-bottom:40px;position:sticky;top:112px;background:var(--wh);z-index:5}
-.tabs a{flex:1;text-align:center;padding:16px 0;font-weight:700;font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs a.on{border-color:var(--bk)}
-.d-body{max-width:860px;margin:0 auto 80px}
-.d-body p{font-size:15px;line-height:1.95;color:#222;margin-bottom:18px}
-.d-body h3{font-size:18px;margin:40px 0 14px}
-.d-body img{width:100%;margin:24px 0;border:1px solid var(--g2)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g2);border:1px solid var(--g2);margin:24px 0}
-.steps div{background:var(--wh);padding:20px}
-.steps b{display:block;font-size:12px;letter-spacing:.12em;margin-bottom:6px}
-.steps p{font-size:13px!important;line-height:1.7!important;margin:0!important;color:var(--g4)!important}
-.result{background:var(--g1);padding:24px;margin:24px 0}
-.result li{list-style:none;padding:4px 0;font-size:14px}
-.result li::before{content:'— ';font-weight:700}
+/* ── 푸터 ── */
+footer{background:var(--ink);color:#fff;padding:clamp(64px,9vw,120px) var(--pad) 28px}
+footer .big{font-family:var(--serif);font-size:clamp(48px,10vw,160px);line-height:.9}
+footer .big a:hover{font-style:italic}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.fbot a{border-bottom:1px solid rgba(255,255,255,.4)}
 
-/* ABOUT */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:8px 0 96px}
-.about h1{font-size:30px;line-height:1.35;margin-bottom:20px}
-.about p{font-size:15px;line-height:1.95;margin-bottom:16px;color:#222}
-.tl{border-top:2px solid var(--bk);margin:28px 0}
-.tl div{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--g2);padding:14px 0;font-size:13px}
-.tl span{color:var(--g3)}
+/* ── 등장 효과 ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
 
-/* 푸터 */
-footer{background:var(--g1);border-top:1px solid var(--g2);padding:48px 0;font-size:12px;color:var(--g4)}
-.ft{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.ft b{color:var(--bk);font-size:14px;letter-spacing:.12em}
-.ft p{margin-top:6px}
-.ft a{text-decoration:underline}
-
-@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.cat-tiles{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:768px){
-  .wrap{padding:0 16px}
-  .topbar{font-size:10px}
-  .hd-top{height:56px}.logo{font-size:16px}.hd-util{display:none}
-  .gnb{gap:22px;height:44px}
-  .hero-txt{padding:28px 16px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:28px 12px}
-  .cat-tiles{grid-template-columns:repeat(2,1fr);margin:32px 0}
-  .detail,.about{grid-template-columns:1fr;gap:28px}
-  .tabs{top:100px}
-  .steps{grid-template-columns:1fr}
-  .tl div{grid-template-columns:100px 1fr}
-  .list-bar{flex-direction:column;align-items:flex-start;gap:12px}
+@media(max-width:900px){
+  nav{gap:16px}
+  .statement,.title,.b-text,.b-h,.about{grid-template-columns:1fr}
+  .row{grid-template-columns:40px 1fr 60px}
+  .row .b,.row .c{display:none}
+  #peek{display:none}
+  .feature{grid-template-columns:1fr}
+  .feature .fig{grid-column:1/-1!important;margin-top:0!important}
+  .meta,.b-stats{grid-template-columns:1fr 1fr}
+  .b-trio,.b-quad{grid-template-columns:1fr 1fr}
+  .b-offset .a,.b-offset .b{grid-column:1/-1}
+  .tl div{grid-template-columns:1fr;gap:2px}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">AI VISUAL · GRAPHIC · 3D · DETAIL PAGE — 2026 PORTFOLIO</div>
-
 <header>
-  <div class="wrap hd-top">
-    <a class="logo" href="#/">SJ SILVERWORKS</a>
-    <div class="hd-util">
-      <a href="#/about">ABOUT</a>
-      <a href="https://www.instagram.com/silver_s.j/" target="_blank" rel="noopener">INSTAGRAM</a>
-      <a href="mailto:contact@sjsilverworks.com">CONTACT</a>
-    </div>
-  </div>
-  <nav class="wrap gnb" id="gnb"></nav>
+  <a class="logo" href="#/">SJ SILVERWORKS</a>
+  <nav>
+    <a href="#/index" data-n="index">Index</a>
+    <a href="#/about" data-n="about">About</a>
+    <a href="mailto:contact@sjsilverworks.com">Contact</a>
+  </nav>
 </header>
 
 <main id="app"></main>
+<div id="peek"></div>
 
 <footer>
-  <div class="wrap ft">
-    <div>
-      <b>SJ SILVERWORKS</b>
-      <p>DESIGNER 신주은 (SHIN JUEUN)</p>
-      <p>NIGHTWORKDEPT 2026.07 — 현재 · EYEUNDERSTAND 2025.03 — 2026.06</p>
-    </div>
-    <div>
-      <p>INSTAGRAM <a href="https://www.instagram.com/silver_s.j/" target="_blank" rel="noopener">@silver_s.j</a></p>
-      <p>E-MAIL <a href="mailto:contact@sjsilverworks.com">contact@sjsilverworks.com</a></p>
-      <p>© 2026 SHIN JUEUN. ALL RIGHTS RESERVED.</p>
-    </div>
+  <p class="mono" style="opacity:.6">Available for full-time & freelance</p>
+  <p class="big" style="margin-top:20px"><a href="mailto:contact@sjsilverworks.com">Let's work<br><i>together.</i></a></p>
+  <div class="fbot mono">
+    <span>© 2026 SHIN JUEUN</span>
+    <span><a href="https://www.instagram.com/silver_s.j/" target="_blank" rel="noopener">Instagram @silver_s.j</a></span>
+    <span><a href="mailto:contact@sjsilverworks.com">contact@sjsilverworks.com</a></span>
   </div>
 </footer>
 
 <script>
 /* ============================================================
-   ① 카테고리 — 메뉴 이름/설명을 바꾸려면 여기만 수정
+   ① 카테고리 — 목차 필터에 쓰는 분류
    ============================================================ */
 const CATS = [
-  {id:'ai',      name:'AI VISUAL',          ko:'AI 비주얼',     desc:'생성형 AI로 촬영 없이 만드는 룩북, 모델컷, 숏폼 영상.'},
-  {id:'3d',      name:'3D',                 ko:'3D 샘플링',     desc:'CLO 3D와 블렌더로 샘플 없이 완성하는 제품 비주얼.'},
-  {id:'graphic', name:'GRAPHIC',            ko:'의류 그래픽',   desc:'티셔츠, 모자 등 제품에 들어가는 시즌 그래픽과 작업지시서.'},
-  {id:'product', name:'PRODUCT',            ko:'제품 디자인',   desc:'가방 라인 기획과 디테일 디자인.'},
-  {id:'detail',  name:'DETAIL PAGE',        ko:'상세페이지',    desc:'자사몰과 무신사에 올라가는 상세페이지 디자인.'},
-  {id:'brand',   name:'BRAND · PRODUCTION', ko:'브랜드 현장',   desc:'룩북 촬영 현장 진행과 팝업스토어 운영.'}
+  {id:'ai',      name:'AI Visual'},
+  {id:'graphic', name:'Graphic'},
+  {id:'3d',      name:'3D'},
+  {id:'product', name:'Product'},
+  {id:'detail',  name:'Detail Page'},
+  {id:'brand',   name:'Brand & Production'}
 ];
 
 /* ============================================================
-   ② 작업 목록 — 새 작업을 추가하려면 { ... } 하나를 복사해서 아래에 붙이고 내용만 바꾸면 됩니다.
-   img     : 목록 썸네일 (images 폴더 안 파일 이름, 없으면 '' → 검정 글자 썸네일)
-   gallery : 상세페이지 위쪽 사진들
-   body    : 상세페이지 아래 설명 (문단/소제목/이미지/결과 순서대로)
+   ② 작업 목록 — 위에서부터 01, 02 … 순서로 번호가 붙어요.
+   새 작업은 { ... } 하나를 복사해 붙이고 내용만 바꾸면 됩니다.
+   cover : 목차·그리드에 쓰는 대표 이미지
+   hero  : 작업 페이지 맨 위 — {img:'파일'} / {video:'파일', poster:'파일', tall:true(세로영상)} / 비우면 글자 커버
+   blocks: 본문 — text / h / full / wide / pair / trio / quad / offset / tall / scroll / stats
    ============================================================ */
 const WORKS = [
   {
-    id:'ai-virtual-lookbook', cat:'ai', best:true,
-    brand:'EYEUNDERSTAND × KALEIDOSCOPE', season:'26SS',
-    title:'AI 가상 모델링 & 룩북 팩',
-    sum:'촬영 없이 생성형 AI로 완성한 26SS 룩북과 모델컷.',
-    role:'기획 · AI 생성 · 후보정', tools:['Midjourney','나노바나나','Photoshop'],
-    img:'ai-final.jpg', gallery:['ai-final.jpg','ai-studio.jpg','ai-raw.jpg','ai-lineup.jpg'],
+    id:'nwd-campaign', cat:'ai', client:'NIGHTWORKDEPT', year:'2026', season:'26FW',
+    title:'26FW AI Campaign', ko:'26FW AI 캠페인',
+    deck:'로고 패턴 세트와 거대한 지퍼 오브제, 그리고 AI 모델로 완성한 시즌 캠페인.',
+    role:'기획 · AI 이미지/영상 · 편집', tools:'나노바나나 · Photoshop · AI Video',
+    cover:'nwd-campaign-5.jpg',
+    hero:{video:'nwd-campaign-b.mp4', poster:'nwd-campaign-b-poster.jpg'},
     links:[],
-    body:[
-      {p:'대규모 촬영 없이 생성형 AI로 26SS 룩북을 만든 프로젝트입니다. 간단히 찍은 착용컷을 바탕으로 AI 모델과 배경을 입히고, 후보정으로 AI 특유의 어색함을 없애 실제 촬영본처럼 완성했습니다.'},
-      {h:'3단계 제작 과정'},
-      {steps:[
-        ['STEP 1 · RAW CAPTURE','스마트폰과 카메라로 제품 실루엣과 착용컷을 빠르게 촬영해 기본 데이터를 확보합니다. (평균 1일 내외)'],
-        ['STEP 2 · AI STUDIO','생성형 AI로 저예산 소스를 상업용 비주얼로 전환합니다. 의상을 레이어별로 분리해 AI 모델에 입힙니다. (평균 1일 내외)'],
-        ['STEP 3 · FINALIZING','텍스처, 디테일, 색감을 보정해 AI 이질감을 없애고 최종 완성합니다. (평균 1일 내외)']
-      ]},
-      {img:'ai-raw.jpg'},{img:'ai-studio.jpg'},{img:'ai-final.jpg'},{img:'ai-lineup.jpg'}
+    blocks:[
+      {text:['브랜드 로고를 반복한 배경과 거대한 지퍼 오브제를 하나의 세트로 설계하고, 미리 만들어 둔 AI 모델들에게 26FW 착장을 입혀 캠페인 캐러셀과 영상을 만들었습니다.','트랙자켓 셋업을 시작으로 패딩, 착장 믹스까지 시즌 라인업을 한 세계관 안에서 보여주도록 구성했습니다.']},
+      {full:'nwd-campaign-1.jpg'},
+      {pair:['nwd-campaign-3.jpg','nwd-campaign-4.jpg']},
+      {offset:['nwd-campaign-2.jpg','nwd-campaign-a.mp4']},
+      {wide:'nwd-campaign-5.jpg'},
+      {pair:['nwd-campaign-6.jpg','nwd-campaign-7.jpg']}
     ]
   },
   {
-    id:'ai-motion', cat:'ai', best:true,
-    brand:'EYEUNDERSTAND', season:'25FW — 26SS',
-    title:'AI 시네마틱 모션 & 바이럴 숏폼',
-    sum:'AI 영상으로 만든 릴스와 웹 메인 비주얼.',
-    role:'기획 · AI 영상 제작 · 편집', tools:['Kling AI','After Effects','Instagram Ads'],
-    img:'ai-motion.jpg', gallery:['ai-motion.jpg'],
+    id:'nwd-callout', cat:'ai', client:'NIGHTWORKDEPT', year:'2026', season:'26FW',
+    title:'Motion Details', ko:'디테일 콜아웃',
+    deck:'기존 착장 사진 속 인물을 AI로 거리 위에 다시 세우고, 옷의 디테일을 한 컷씩 짚어낸 시리즈.',
+    role:'기획 · AI 이미지/영상 · 합성', tools:'나노바나나 · AI Video · After Effects',
+    cover:'nwd-callout-3.jpg',
+    hero:{video:'nwd-callout.mp4', poster:'nwd-callout-poster.jpg', tall:true},
+    links:[],
+    blocks:[
+      {text:['이미 촬영한 착장 사진의 인물들을 AI로 전신컷과 새로운 포즈·장소로 확장하고, 영상으로 움직인 뒤 디테일을 네모칸으로 짚어주는 방식으로 진행했습니다.','지하철, 골목, 사무실처럼 브랜드가 그리는 밤의 일상을 배경으로 26FW 아우터의 소재와 디테일이 보이도록 구성했습니다.']},
+      {trio:['nwd-callout-1.jpg','nwd-callout-2.jpg','nwd-callout-3.jpg']},
+      {pair:['nwd-callout-4.jpg','nwd-callout-5.jpg']},
+      {h:'Details'},
+      {quad:['nwd-callout-d1.jpg','nwd-callout-d2.jpg','nwd-callout-d3.jpg','nwd-callout-d4.jpg']}
+    ]
+  },
+  {
+    id:'nwd-gta', cat:'ai', client:'NIGHTWORKDEPT', year:'2026', season:'Brand Content',
+    title:'Surviving as NWD CEO', ko:'나워뎁 대표로 살아남기',
+    deck:'대표님을 우리 옷을 입은 게임 캐릭터로 만든, 게임 화면 문법의 브랜드 릴스.',
+    role:'기획 · 캐릭터 · AI 합성 · 편집', tools:'나노바나나 · AI Video · After Effects',
+    cover:'nwd-gta-1.jpg',
+    hero:{video:'nwd-gta.mp4', poster:'nwd-gta-poster.jpg', tall:true},
+    links:[],
+    blocks:[
+      {text:['마케터의 하루를 보여주는 캐러셀 형식을 릴스로 옮기고, 그 주인공을 나이트워크뎁 옷을 입은 대표님 게임 캐릭터로 바꿨습니다.','실사 사진 배경 위에 게임 캐릭터와 HUD를 합성해, 브랜드의 하루를 유쾌한 게임 장면처럼 풀어냈습니다.']},
+      {trio:['nwd-gta-1.jpg','nwd-gta-2.jpg','nwd-gta-3.jpg']}
+    ]
+  },
+  {
+    id:'nwd-bf', cat:'ai', client:'NIGHTWORKDEPT', year:'2026', season:'Black Friday',
+    title:'Black Friday Receipt', ko:'블랙프라이데이 캠페인',
+    deck:'길게 늘어진 영수증 한 장으로 세일을 말하는 자사몰 블랙프라이데이 비주얼.',
+    role:'기획 · AI 비주얼 · 배너 · 릴스', tools:'나노바나나 · AI Video · Photoshop',
+    cover:'nwd-bf-1.jpg',
+    hero:{video:'nwd-bf.mp4', poster:'nwd-bf-poster.jpg', tall:true},
+    links:[],
+    blocks:[
+      {text:['밤의 편의점 골목과 바닥까지 흘러내린 영수증을 키 비주얼로 삼아, 자사몰 블랙프라이데이 배너와 릴스를 하나의 장면으로 만들었습니다.']},
+      {pair:['nwd-bf-1.jpg','nwd-bf-2.jpg']}
+    ]
+  },
+  {
+    id:'ai-lookbook', cat:'ai', client:'EYEUNDERSTAND × KALEIDOSCOPE', year:'2026', season:'26SS',
+    title:'Virtual Lookbook', ko:'AI 가상 모델링 & 룩북',
+    deck:'대규모 촬영 없이, 간단한 착용컷에서 시작해 생성형 AI로 완성한 26SS 룩북.',
+    role:'기획 · AI 생성 · 후보정', tools:'Midjourney · 나노바나나 · Photoshop',
+    cover:'ai-final.jpg',
+    hero:{img:'ai-lineup.jpg'},
+    links:[],
+    blocks:[
+      {text:['간단히 찍은 착용컷을 바탕으로 AI 모델과 배경을 입히고, 후보정으로 AI 특유의 어색함을 없애 실제 촬영본처럼 완성했습니다.']},
+      {stats:[['01','Raw Capture — 착용컷 확보'],['02','AI Studio — 상업 비주얼로 전환'],['03','Finalizing — 질감·색감 보정'],['~1 Day','단계별 평균 소요']]},
+      {pair:['ai-raw.jpg','ai-studio.jpg']},
+      {wide:'ai-final.jpg'}
+    ]
+  },
+  {
+    id:'ai-motion', cat:'ai', client:'EYEUNDERSTAND', year:'2025—26', season:'25FW—26SS',
+    title:'Cinematic Motion', ko:'AI 시네마틱 숏폼',
+    deck:'적은 광고비로 조회수와 판매 전환을 함께 끌어올린 AI 영상 숏폼.',
+    role:'기획 · AI 영상 · 편집', tools:'Kling AI · After Effects · Instagram Ads',
+    cover:'ai-motion.jpg',
+    hero:{img:'ai-motion.jpg'},
     links:[{t:'최고 조회수 릴스 보기',u:'https://www.instagram.com/p/DQd2IH_EQ4g/'}],
-    body:[
-      {p:'AI 영상 기술로 만든 바이럴 숏폼과 웹 메인 비주얼입니다. 적은 광고비로 조회수와 판매 전환을 함께 끌어올렸습니다.'},
-      {result:['조회수 400K+','일 광고비 8,000원 · CPC 약 80원대','비시즌 대비 271% 증가','전년 동기 대비 116% 성장']},
-      {img:'ai-motion.jpg'}
+    blocks:[
+      {text:['AI 영상 기술로 만든 바이럴 숏폼과 웹 메인 비주얼입니다. 제작비와 광고비를 최소로 쓰면서 조회수와 판매 전환을 함께 만들었습니다.']},
+      {stats:[['400K+','조회수'],['₩8,000','일 광고비'],['271%','비시즌 대비 증가'],['116%','전년 동기 대비 성장']]}
     ]
   },
   {
-    id:'nwd-ai-content', cat:'ai',
-    brand:'NIGHTWORKDEPT', season:'26FW',
-    title:'AI 디테일 콜아웃 영상 & 릴스',
-    sum:'기존 착장 사진을 AI로 확장해 만든 SNS 콘텐츠.',
-    role:'기획 · AI 이미지/영상 제작 · 편집', tools:['나노바나나','Kling AI','After Effects'],
-    img:'', gallery:[],
-    links:[],
-    body:[
-      {p:'기존 착장 사진 속 인물을 AI로 전신컷과 영상으로 확장하고, 옷의 디테일을 확대 컷으로 짚어주는 콜아웃 영상을 만들었습니다. AI 모델을 활용한 트랙자켓 셋업 릴스 등 브랜드 SNS 콘텐츠를 기획부터 완성까지 맡고 있습니다.'}
-    ]
-  },
-  {
-    id:'clo3d', cat:'3d',
-    brand:'EYEUNDERSTAND', season:'24FW · 25SS',
-    title:'CLO 3D 디지털 샘플링 & 제품 비주얼',
-    sum:'샘플 제작과 촬영 없이 3D 데이터만으로 만든 제품 썸네일.',
-    role:'3D 피팅 · 그래픽 매핑 · 렌더링', tools:['CLO 3D','Blender'],
-    img:'', gallery:[],
-    links:[],
-    body:[
-      {p:'CLO 3D 데이터만으로 25SS 제품 썸네일과 24FW 가상 콘텐츠를 만들었습니다. 실물 샘플이 나오기 전에 무신사 등 플랫폼에 바로 올릴 수 있는 썸네일을 미리 확보해, 샘플 촬영 비용 없이 진행했습니다.'},
-      {result:['CLO 가상 피팅 → 그래픽 매핑 → 렌더링']}
-    ]
-  },
-  {
-    id:'rtw-graphic', cat:'graphic', best:true,
-    brand:'EYEUNDERSTAND · KALEIDOSCOPE', season:'25SS — 26SS',
-    title:'RTW 시즌 그래픽 & 작업지시서',
-    sum:'반팔티, 모자 메인 그래픽 100% 자체 드로잉 개발.',
-    role:'그래픽 개발 · 작업지시서 · 공장 소통', tools:['Illustrator','Photoshop','Midjourney'],
-    img:'rtw-graphic.jpg', gallery:['rtw-graphic.jpg','rtw-spec-eyeunderstand.jpg','rtw-spec-kaleidoscope.jpg'],
+    id:'rtw-graphic', cat:'graphic', client:'EYEUNDERSTAND · KALEIDOSCOPE', year:'2025—26', season:'25SS—26SS',
+    title:'Season Graphics', ko:'RTW 시즌 그래픽',
+    deck:'해외 소스 없이 직접 그린 반팔티·모자 그래픽, 그리고 공장까지 이어지는 작업지시서.',
+    role:'그래픽 개발 · 작업지시서 · 공장 소통', tools:'Illustrator · Photoshop',
+    cover:'rtw-graphic.jpg',
+    hero:{img:'rtw-graphic.jpg'},
     links:[{t:'무신사에서 보기',u:'https://musinsa.onelink.me/ANAQ/qafylpsr'}],
-    body:[
-      {p:'반팔티와 모자에 들어가는 메인 그래픽의 컨셉부터 아트워크까지 직접 개발했습니다. 25SS 첫 그래픽 시즌을 담당했고, 해외 소스 없이 모두 직접 그렸습니다.'},
-      {p:'나염·자수 공장과 직접 소통하며, 대량 생산에서 그래픽이 깨지거나 밀리지 않도록 작업지시서와 출력 데이터를 관리했습니다. 디자인과 생산 사이의 간극을 줄이는 것이 목표였습니다.'},
-      {img:'rtw-graphic.jpg'},
-      {h:'작업지시서 — EYEUNDERSTAND'},{img:'rtw-spec-eyeunderstand.jpg'},
-      {h:'작업지시서 — KALEIDOSCOPE'},{img:'rtw-spec-kaleidoscope.jpg'}
+    blocks:[
+      {text:['반팔티와 모자에 들어가는 메인 그래픽의 컨셉부터 아트워크까지 직접 개발했습니다. 25SS 첫 그래픽 시즌을 담당했습니다.','나염·자수 공장과 직접 소통하며 대량 생산에서 그래픽이 깨지거나 밀리지 않도록 작업지시서와 출력 데이터를 관리했습니다.']},
+      {h:'Tech Pack'},
+      {pair:['rtw-spec-eyeunderstand.jpg','rtw-spec-kaleidoscope.jpg']}
     ]
   },
   {
-    id:'bag', cat:'product',
-    brand:'EYEUNDERSTAND', season:'26SS',
-    title:'26SS 가방 라인 디자인',
-    sum:'트렌드 분석 기반 신규 가방 라인 기획 보조 및 단독 디자인.',
-    role:'라인 기획 보조 · 디자인 · 그래픽', tools:['Illustrator','Photoshop'],
-    img:'bag.jpg', gallery:['bag.jpg'],
+    id:'clo3d', cat:'3d', client:'EYEUNDERSTAND', year:'2024—25', season:'24FW · 25SS',
+    title:'Digital Sampling', ko:'CLO 3D 디지털 샘플링',
+    deck:'실물 샘플이 나오기 전에, 3D 데이터만으로 제품 썸네일과 콘텐츠를 먼저 만든 작업.',
+    role:'3D 피팅 · 그래픽 매핑 · 렌더링', tools:'CLO 3D · Blender',
+    cover:'', hero:{}, links:[],
+    blocks:[
+      {text:['CLO 3D로 25SS 제품 썸네일과 24FW 가상 콘텐츠를 만들었습니다. 샘플 촬영 없이 무신사 등 플랫폼에 바로 올릴 수 있는 썸네일을 미리 확보했습니다.','CLO 가상 피팅 → 그래픽 매핑 → 렌더링 순서로 진행했습니다.']}
+    ]
+  },
+  {
+    id:'bag', cat:'product', client:'EYEUNDERSTAND', year:'2026', season:'26SS',
+    title:'Bag Line', ko:'26SS 가방 라인',
+    deck:'트렌드 분석에서 출발해 라인 설계와 핫픽스 디테일까지 맡은 가방 디자인.',
+    role:'라인 기획 보조 · 디자인 · 그래픽', tools:'Illustrator · Photoshop',
+    cover:'bag.jpg',
+    hero:{},
     links:[{t:'무신사에서 보기',u:'https://musinsa.onelink.me/ANAQ/r9pul5ok'},{t:'자사몰에서 보기',u:'https://eye-understand.com/product/detail.html?product_no=298&cate_no=42&display_group=1'}],
-    body:[
-      {p:'가방 본체의 디자인 라인을 설계하고, 핫픽스 원자재를 활용한 디테일과 제품 그래픽을 개발했습니다. 완성된 제품은 무신사와 자사몰에 출시되었습니다.'},
-      {img:'bag.jpg'}
+    blocks:[
+      {text:['가방 본체의 디자인 라인을 설계하고, 핫픽스 원자재를 활용한 디테일과 제품 그래픽을 개발했습니다. 완성된 제품은 무신사와 자사몰에 출시되었습니다.']},
+      {scroll:'bag.jpg'}
     ]
   },
   {
-    id:'detail-page', cat:'detail',
-    brand:'EYEUNDERSTAND', season:'25SS — 26SS',
-    title:'자사몰 · 무신사 상세페이지',
-    sum:'브랜드 톤을 지키면서 구매 전환을 높이는 상세페이지.',
-    role:'상세페이지 디자인 · 플랫폼 등록', tools:['Figma','Photoshop','Musinsa Partner'],
-    img:'detail-1.jpg', gallery:['detail-1.jpg','detail-2.jpg','detail-3.jpg','detail-4.jpg'],
+    id:'nwd-detail', cat:'detail', client:'NIGHTWORKDEPT', year:'2026', season:'26SS',
+    title:'Product Pages', ko:'상세페이지',
+    deck:'섹션별 템플릿으로 설계해, 사진과 정보만 바꿔 빠르게 만드는 상세페이지.',
+    role:'상세페이지 디자인 · 템플릿 설계', tools:'Figma · Photoshop',
+    cover:'nwd-detail-2.jpg',
+    hero:{},
     links:[],
-    body:[
-      {p:'25SS부터 26SS까지 전 시즌 상세페이지를 맡았습니다. 브랜드 톤앤매너를 유지하면서, 고객이 필요한 정보를 빠르게 찾고 구매까지 이어지도록 레이아웃과 정보 순서를 설계했습니다.'},
-      {img:'detail-1.jpg'},{img:'detail-2.jpg'},{img:'detail-3.jpg'},{img:'detail-4.jpg'}
+    blocks:[
+      {text:['Figma에서 상세페이지를 섹션별 템플릿으로 나눠 설계하고, 사진과 제품 정보만 바꿔 빠르게 제작할 수 있는 구조로 작업하고 있습니다.']},
+      {pair:['nwd-detail-1.jpg','nwd-detail-2.jpg']},
+      {pair:['nwd-detail-3.jpg','nwd-detail-4.jpg']}
     ]
   },
   {
-    id:'nwd-detail', cat:'detail',
-    brand:'NIGHTWORKDEPT', season:'2026',
-    title:'Figma 템플릿 기반 상세페이지',
-    sum:'섹션별 템플릿으로 시즌 상세페이지를 빠르게 제작.',
-    role:'상세페이지 디자인 · 템플릿 설계', tools:['Figma','Photoshop'],
-    img:'', gallery:[],
+    id:'detail-page', cat:'detail', client:'EYEUNDERSTAND', year:'2025—26', season:'25SS—26SS',
+    title:'Commerce Layout', ko:'자사몰 · 무신사 상세페이지',
+    deck:'브랜드 톤을 지키면서, 필요한 정보를 빠르게 찾고 구매까지 이어지도록 설계한 상세페이지.',
+    role:'상세페이지 디자인 · 플랫폼 등록', tools:'Figma · Photoshop',
+    cover:'detail-1.jpg',
+    hero:{img:'detail-2.jpg'},
     links:[],
-    body:[
-      {p:'Figma에서 상세페이지를 섹션별 템플릿으로 나눠 설계하고, 사진과 제품 정보만 바꿔 빠르게 제작할 수 있는 구조로 작업하고 있습니다.'}
+    blocks:[
+      {text:['25SS부터 26SS까지 전 시즌 상세페이지를 맡아, 레이아웃과 정보 순서를 설계했습니다.']},
+      {pair:['detail-1.jpg','detail-3.jpg']},
+      {wide:'detail-4.jpg'}
     ]
   },
   {
-    id:'lookbook', cat:'brand',
-    brand:'EYEUNDERSTAND', season:'25FW',
-    title:'25FW 룩북 촬영 진행',
-    sum:'메인 디렉터의 비전을 현장에서 실현한 프로덕션 어시스트.',
-    role:'무드보드 · 타임테이블 · 스타일링 어시스트', tools:['Moodboard','Styling','Production'],
-    img:'lookbook-shoot.jpg', gallery:['lookbook-shoot.jpg'],
+    id:'lookbook', cat:'brand', client:'EYEUNDERSTAND', year:'2025', season:'25FW',
+    title:'On Set', ko:'25FW 룩북 촬영',
+    deck:'메인 디렉터의 비전을 현장에서 실현한 프로덕션 어시스트.',
+    role:'무드보드 · 타임테이블 · 스타일링 어시스트', tools:'Production',
+    cover:'lookbook-shoot.jpg',
+    hero:{},
     links:[],
-    body:[
-      {p:'무드보드 구체화, 타임테이블 수립, 라인업 조율, 스타일링 디렉션 어시스트, 모델 케어와 현장 돌발 상황 대응까지 촬영 현장 전반을 지원했습니다.'},
-      {img:'lookbook-shoot.jpg'}
+    blocks:[
+      {text:['무드보드 구체화, 타임테이블 수립, 라인업 조율, 스타일링 디렉션 어시스트, 모델 케어와 현장 돌발 상황 대응까지 촬영 현장 전반을 지원했습니다.']},
+      {scroll:'lookbook-shoot.jpg'}
     ]
   },
   {
-    id:'popup', cat:'brand',
-    brand:'EYEUNDERSTAND', season:'2026.03',
-    title:'브랜드 팝업스토어 기획 · 운영',
-    sum:'장소 서치부터 공간 연출, 현장 판매까지 올라운드로 진행.',
-    role:'공간 기획 · 연출 · 현장 운영', tools:['Space Design','Brand Experience','Operation'],
-    img:'popup.jpg', gallery:['popup.jpg'],
+    id:'popup', cat:'brand', client:'EYEUNDERSTAND', year:'2026', season:'2026.03',
+    title:'Pop-up Store', ko:'팝업스토어 기획 · 운영',
+    deck:'장소 서치부터 공간 연출, 현장 판매까지 직접 발로 뛴 사흘.',
+    role:'공간 기획 · 연출 · 현장 운영', tools:'Space Design · Operation',
+    cover:'popup.jpg',
+    hero:{},
     links:[],
-    body:[
-      {p:'장소 서치와 대관 조율, 내부 공간 디자인, 소품 연출, 현장 판매와 고객 응대, 이벤트 운영까지 직접 진행한 팝업스토어입니다.'},
-      {result:['2026.03.13 FRI — 03.15 SUN','서울 마포구 동교로25길 58 1F']},
-      {img:'popup.jpg'}
+    blocks:[
+      {text:['장소 서치와 대관 조율, 내부 공간 디자인, 소품 연출, 현장 판매와 고객 응대, 이벤트 운영까지 직접 진행했습니다. 2026.03.13 — 03.15, 서울 마포구.']},
+      {scroll:'popup.jpg'}
     ]
   }
 ];
@@ -347,165 +389,174 @@ const WORKS = [
    ③ 화면 그리는 코드 — 여기부터는 수정하지 않아도 됩니다
    ============================================================ */
 const app = document.getElementById('app');
-const gnb = document.getElementById('gnb');
-const IMG = f => f;
-const catOf = id => CATS.find(c => c.id === id);
+const peek = document.getElementById('peek');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = w => String(WORKS.indexOf(w) + 1).padStart(2, '0');
+const catName = id => (CATS.find(c => c.id === id) || {}).name || '';
+const isVid = f => /\.mp4$/i.test(f);
+const media = (f, cls='') => isVid(f)
+  ? `<video class="${cls}" src="${f}" autoplay muted loop playsinline preload="metadata"></video>`
+  : `<img class="${cls}" src="${f}" alt="" loading="lazy">`;
 
-gnb.innerHTML = '<a href="#/c/all" data-c="all">ALL</a>' +
-  CATS.map(c => `<a href="#/c/${c.id}" data-c="${c.id}">${c.name}</a>`).join('') +
-  '<a href="#/about" data-c="about">ABOUT</a>';
-
-function thumbHTML(w){
-  if (w.img) return `<img src="${IMG(w.img)}" alt="${esc(w.title)}" loading="lazy">`;
-  return `<div class="txt-thumb"><span>${esc(w.brand)}</span><b>${esc(w.title)}</b><span>${esc(catOf(w.cat).name)}</span></div>`;
+function rows(list){
+  return list.map(w => `<a class="row" href="#/w/${w.id}" data-peek="${w.cover}">
+    <span class="n">N° ${num(w)}</span>
+    <span class="t">${esc(w.title)}</span>
+    <span class="b">${esc(w.client)}</span>
+    <span class="c">${esc(catName(w.cat))}</span>
+    <span class="y">${esc(w.year)}</span>
+  </a>`).join('');
 }
-function cardHTML(w){
-  return `<a class="card" href="#/w/${w.id}">
-    <div class="thumb">${thumbHTML(w)}${w.best ? '<span class="badge">BEST</span>' : ''}</div>
-    <div class="brand">${esc(w.brand)}</div>
-    <div class="ttl">${esc(w.title)}</div>
-    <div class="meta">${esc(w.season)}</div>
+function filters(active){
+  return `<div class="filters">
+    <a href="#/index" class="${active === 'all' ? 'on' : ''}">All</a>
+    ${CATS.filter(c => WORKS.some(w => w.cat === c.id)).map(c => `<a href="#/c/${c.id}" class="${active === c.id ? 'on' : ''}">${c.name}</a>`).join('')}
+  </div>`;
+}
+function fig(w, cls){
+  return `<a class="fig rv ${cls}" href="#/w/${w.id}">
+    <div class="img">${media(w.cover)}</div>
+    <div class="cap"><span class="serif">${esc(w.title)}</span><span class="mono" style="color:var(--mute)">N° ${num(w)}</span></div>
   </a>`;
 }
 
 function home(){
-  const best = WORKS.filter(w => w.best);
+  const picks = ['nwd-campaign','nwd-callout','rtw-graphic','nwd-gta','ai-lookbook','nwd-bf'].map(id => WORKS.find(w => w.id === id));
+  const cls = ['f-a','f-b','f-c','f-d','f-e','f-f'];
   app.innerHTML = `
-  <section class="hero">
-    <img src="${IMG('hero.jpg')}" alt="">
-    <div class="hero-txt">
-      <p class="hero-eye">SHIN JUEUN · AI VISUAL & GRAPHIC DESIGNER</p>
-      <h1 class="hero-h">기획부터 생산, AI 콘텐츠까지<br>혼자 끝내는 디자이너</h1>
-      <div class="hero-btns">
-        <a class="btn" href="#/c/all">전체 작업 보기</a>
-        <a class="btn line" href="#/about">ABOUT</a>
+  <section class="cover">
+    <video src="nwd-campaign-b.mp4" poster="nwd-campaign-b-poster.jpg" autoplay muted loop playsinline></video>
+    <div class="cover-in">
+      <div class="cover-top mono"><span>Portfolio</span><span>Issue N° 02 — 2026</span></div>
+      <div>
+        <h1 class="cover-name">Shin<br><i>Jueun</i></h1>
+        <div class="cover-bot mono"><span>AI Visual & Graphic Designer — Seoul</span><a href="#/index">Contents ↓</a></div>
       </div>
     </div>
   </section>
-  <div class="wrap">
-    <div class="cat-tiles">
-      ${CATS.map(c => `<a class="cat-tile" href="#/c/${c.id}"><b>${c.name}</b><span>${c.ko} · ${WORKS.filter(w => w.cat === c.id).length}</span></a>`).join('')}
+  <section class="statement">
+    <p class="mono" style="color:var(--mute)">Editor's note</p>
+    <div>
+      <p class="serif rv">기획부터 생산, AI 콘텐츠까지 <em>혼자 끝내는</em> 디자이너.</p>
+      <p class="rv" style="margin-top:28px;max-width:620px;color:#444">패션 브랜드 그래픽 디자이너로 시작해 제품 그래픽, 3D, AI 캠페인, 상세페이지까지 브랜드가 고객에게 닿는 비주얼 전반을 만들어 왔습니다.</p>
     </div>
-    <div class="sec-h"><h2>BEST WORKS</h2><a href="#/c/all"><p>전체 보기 →</p></a></div>
-    <div class="grid">${best.map(cardHTML).join('')}</div>
-    <div class="sec-h"><h2>NEW ARRIVALS</h2><p>NIGHTWORKDEPT 2026 —</p></div>
-    <div class="grid">${WORKS.filter(w => w.brand === 'NIGHTWORKDEPT').map(cardHTML).join('')}</div>
-  </div>`;
+  </section>
+  <section class="toc">
+    <div class="toc-h"><h2>Contents</h2>${filters('all')}</div>
+    <div class="rows">${rows(WORKS)}</div>
+  </section>
+  <section class="feature">${picks.map((w, i) => fig(w, cls[i])).join('')}</section>`;
 }
 
-function list(cid){
-  const c = cid === 'all' ? {name:'ALL', ko:'전체 작업', desc:'지금까지 작업한 모든 프로젝트.'} : catOf(cid);
-  if (!c) return home();
-  const items = cid === 'all' ? WORKS : WORKS.filter(w => w.cat === cid);
-  app.innerHTML = `<div class="wrap">
-    <div class="crumb"><a href="#/">HOME</a> &gt; ${c.name}</div>
-    <h1 class="list-h">${c.name}</h1>
-    <p class="list-desc">${c.desc}</p>
-    <div class="list-bar">
-      <span>총 <b>${items.length}</b>개의 작업</span>
-      <div class="subcats">
-        <a href="#/c/all" class="${cid === 'all' ? 'on' : ''}">전체</a>
-        ${CATS.map(x => `<a href="#/c/${x.id}" class="${x.id === cid ? 'on' : ''}">${x.ko}</a>`).join('')}
-      </div>
-    </div>
-    <div class="grid">${items.map(cardHTML).join('')}</div>
-  </div>`;
+function index(cid){
+  const list = cid === 'all' ? WORKS : WORKS.filter(w => w.cat === cid);
+  app.innerHTML = `<section class="toc page-top" style="padding-top:140px">
+    <div class="toc-h"><h2>${cid === 'all' ? 'Index' : esc(catName(cid))}</h2>${filters(cid)}</div>
+    <p class="mono" style="color:var(--mute);margin-bottom:24px">${list.length} Stories</p>
+    <div class="rows">${rows(list)}</div>
+  </section>`;
 }
 
-function bodyHTML(b){
-  return b.map(x => {
-    if (x.p) return `<p>${esc(x.p)}</p>`;
-    if (x.h) return `<h3>${esc(x.h)}</h3>`;
-    if (x.img) return `<img src="${IMG(x.img)}" alt="" loading="lazy">`;
-    if (x.steps) return `<div class="steps">${x.steps.map(s => `<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('')}</div>`;
-    if (x.result) return `<ul class="result">${x.result.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
-    return '';
-  }).join('');
+function heroHTML(w){
+  const h = w.hero || {};
+  if (h.video && h.tall) return `<section class="hero tall"><video src="${h.video}" poster="${h.poster || ''}" autoplay muted loop playsinline></video></section>`;
+  if (h.video) return `<section class="hero land"><video src="${h.video}" poster="${h.poster || ''}" autoplay muted loop playsinline></video></section>`;
+  if (h.img) return `<section class="hero land"><img src="${h.img}" alt=""></section>`;
+  return `<section class="hero type"><p class="serif">${esc(w.title)}</p></section>`;
+}
+function blockHTML(b){
+  if (b.text) return `<div class="b-text rv"><span></span><div>${b.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
+  if (b.h) return `<div class="b-h rv"><span class="mono" style="color:var(--mute)">—</span><h3>${esc(b.h)}</h3></div>`;
+  if (b.full) return `<div class="b-full rv">${media(b.full)}</div>`;
+  if (b.wide) return `<div class="b-wide rv">${media(b.wide)}</div>`;
+  if (b.pair) return `<div class="b-pair rv">${b.pair.map(f => media(f)).join('')}</div>`;
+  if (b.trio) return `<div class="b-trio rv">${b.trio.map(f => media(f)).join('')}</div>`;
+  if (b.quad) return `<div class="b-quad rv">${b.quad.map(f => media(f)).join('')}</div>`;
+  if (b.offset) return `<div class="b-offset rv"><div class="a">${media(b.offset[0])}</div><div class="b">${media(b.offset[1])}</div></div>`;
+  if (b.tall) return `<div class="b-tall rv">${media(b.tall)}</div>`;
+  if (b.scroll) return `<div class="b-scroll rv">${media(b.scroll)}</div>`;
+  if (b.stats) return `<div class="b-stats rv">${b.stats.map(s => `<div><p class="serif">${esc(s[0])}</p><p class="mono">${esc(s[1])}</p></div>`).join('')}</div>`;
+  return '';
 }
 
 function work(id){
   const w = WORKS.find(x => x.id === id);
   if (!w) return home();
-  const c = catOf(w.cat);
-  const main = w.gallery.length ? `<img id="gmain" src="${IMG(w.gallery[0])}" alt="${esc(w.title)}">` : thumbHTML(w);
-  const related = WORKS.filter(x => x.cat === w.cat && x.id !== w.id).concat(WORKS.filter(x => x.cat !== w.cat)).slice(0, 4);
-  app.innerHTML = `<div class="wrap">
-    <div class="crumb"><a href="#/">HOME</a> &gt; <a href="#/c/${c.id}">${c.name}</a> &gt; ${esc(w.title)}</div>
-    <div class="detail">
-      <div>
-        <div class="gal-main">${main}</div>
-        ${w.gallery.length > 1 ? `<div class="gal-thumbs">${w.gallery.map((g, i) => `<img src="${IMG(g)}" data-src="${IMG(g)}" class="${i ? '' : 'on'}" alt="">`).join('')}</div>` : ''}
-      </div>
-      <div class="info">
-        <div class="brand">${esc(w.brand)}</div>
-        <h1>${esc(w.title)}</h1>
-        <p class="sum">${esc(w.sum)}</p>
-        <table class="spec">
-          <tr><th>카테고리</th><td>${c.name}</td></tr>
-          <tr><th>시즌</th><td>${esc(w.season)}</td></tr>
-          <tr><th>역할</th><td>${esc(w.role)}</td></tr>
-          <tr><th>툴</th><td><div class="tags">${w.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div></td></tr>
-        </table>
-        <div class="btns">
-          ${w.links.map((l, i) => `<a class="btn ${i ? 'line' : ''}" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}
-          ${w.links.length ? '' : `<a class="btn" href="#detail">상세 설명 보기</a>`}
-        </div>
-      </div>
+  const nx = WORKS[(WORKS.indexOf(w) + 1) % WORKS.length];
+  app.innerHTML = `
+  ${heroHTML(w)}
+  <section class="title">
+    <p class="mono" style="color:var(--mute)">N° ${num(w)} — ${esc(catName(w.cat))}</p>
+    <div>
+      <h1>${esc(w.title)}</h1>
+      <p class="mono" style="margin-top:14px;color:var(--mute)">${esc(w.ko)}</p>
+      <p class="deck">${esc(w.deck)}</p>
     </div>
-    <div class="tabs" id="detail"><a class="on" href="#detail">DETAIL</a><a href="#related">다른 작업</a></div>
-    <div class="d-body">${bodyHTML(w.body)}</div>
-    <div class="sec-h" id="related"><h2>다른 작업</h2></div>
-    <div class="grid">${related.map(cardHTML).join('')}</div>
-  </div>`;
-  app.querySelectorAll('.gal-thumbs img').forEach(t => t.addEventListener('click', () => {
-    document.getElementById('gmain').src = t.dataset.src;
-    app.querySelectorAll('.gal-thumbs img').forEach(x => x.classList.toggle('on', x === t));
-  }));
-  app.querySelectorAll('.tabs a, .btns a[href="#detail"]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
-  }));
+  </section>
+  <section class="meta">
+    <div><span class="mono" style="color:var(--mute)">Client</span><b>${esc(w.client)}</b></div>
+    <div><span class="mono" style="color:var(--mute)">Season</span><b>${esc(w.season)}</b></div>
+    <div><span class="mono" style="color:var(--mute)">Role</span><b>${esc(w.role)}</b></div>
+    <div><span class="mono" style="color:var(--mute)">Tools</span><b>${esc(w.tools)}</b></div>
+  </section>
+  ${w.links.length ? `<div class="links">${w.links.map(l => `<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}</div>` : ''}
+  <section class="story">${w.blocks.map(blockHTML).join('')}</section>
+  <a class="next" href="#/w/${nx.id}">
+    <span class="mono" style="opacity:.6">Next — N° ${num(nx)}</span>
+    <p class="serif">${esc(nx.title)} →</p>
+  </a>`;
 }
 
 function about(){
-  app.innerHTML = `<div class="wrap">
-    <div class="crumb"><a href="#/">HOME</a> &gt; ABOUT</div>
-    <div class="about">
-      <div><img src="${IMG('id-card.jpg')}" alt="신주은 프로필"></div>
-      <div>
-        <h1>기획부터 생산, AI 콘텐츠까지<br>혼자 끝내는 디자이너 신주은입니다.</h1>
-        <p>패션 브랜드 그래픽 디자이너로 시작해 제품 그래픽, 3D, AI 콘텐츠, 상세페이지까지 브랜드 비주얼 전반을 만들어 왔습니다.</p>
-        <p>Midjourney, Kling, 나노바나나 같은 생성형 AI를 실제 제작 과정에 정착시켰고, 동시에 작업지시서와 공장 소통까지 직접 하며 디자인이 실제 제품이 되어 팔리기까지의 흐름을 경험했습니다.</p>
-        <div class="tl">
-          <div><span>2026.07 — 현재</span><b>NIGHTWORKDEPT · 디자이너</b></div>
-          <div><span>2025.03 — 2026.06</span><b>EYEUNDERSTAND · Graphic & AI Visual 디자이너</b></div>
-          <div><span>프리랜서</span><b>외부 브랜드 AI 룩북필름 · 콘텐츠 제작</b></div>
-          <div><span>학력</span><b>서울여자대학교 산업디자인 · 패션산업디자인 복수전공</b></div>
-        </div>
-        <div class="tags" style="margin-bottom:28px">
-          ${['Midjourney','Kling AI','나노바나나','ChatGPT','CLO 3D','Blender','Photoshop','Illustrator','After Effects','Figma'].map(t => `<span>${t}</span>`).join('')}
-        </div>
-        <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="mailto:contact@sjsilverworks.com">CONTACT ME</a>
-          <a class="btn line" href="https://www.instagram.com/silver_s.j/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-        </div>
+  app.innerHTML = `<section class="about">
+    <div><img src="id-card.jpg" alt="신주은"></div>
+    <div>
+      <p class="mono" style="color:var(--mute);margin-bottom:20px">About</p>
+      <h1>Shin Jueun,<br><i>AI Visual & Graphic Designer.</i></h1>
+      <p>패션 브랜드 그래픽 디자이너로 시작해 제품 그래픽, 3D, AI 콘텐츠, 상세페이지까지 브랜드 비주얼 전반을 만들어 왔습니다.</p>
+      <p>Midjourney, Kling, 나노바나나 같은 생성형 AI를 실제 제작 과정에 정착시켰고, 작업지시서와 공장 소통까지 직접 하며 디자인이 제품이 되어 팔리기까지의 흐름을 경험했습니다.</p>
+      <div class="tl">
+        <div><span class="mono" style="color:var(--mute)">2026.07 — Now</span><b>NIGHTWORKDEPT — Designer</b></div>
+        <div><span class="mono" style="color:var(--mute)">2025.03 — 2026.06</span><b>EYEUNDERSTAND — Graphic & AI Visual Designer</b></div>
+        <div><span class="mono" style="color:var(--mute)">Freelance</span><b>외부 브랜드 AI 룩북필름 · 콘텐츠</b></div>
+        <div><span class="mono" style="color:var(--mute)">Education</span><b>서울여자대학교 산업디자인 · 패션산업디자인 복수전공</b></div>
       </div>
+      <div class="tools">${['Midjourney','Kling AI','나노바나나','ChatGPT','CLO 3D','Blender','Photoshop','Illustrator','After Effects','Figma'].map(t => `<span>${t}</span>`).join('')}</div>
     </div>
-  </div>`;
+  </section>`;
+}
+
+/* 목차 마우스 미리보기 */
+document.addEventListener('mousemove', e => {
+  const r = e.target.closest && e.target.closest('.row');
+  if (r && r.dataset.peek) {
+    peek.style.backgroundImage = `url("${r.dataset.peek}")`;
+    peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px';
+    peek.classList.add('on');
+  } else peek.classList.remove('on');
+});
+
+/* 스크롤 등장 효과 */
+let io;
+function reveal(){
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
 
 function route(){
   const [, type, id] = (location.hash.replace(/^#/, '') || '/').split('/');
-  let on = '';
-  if (type === 'c') { list(id); on = id; }
-  else if (type === 'w') { work(id); const w = WORKS.find(x => x.id === id); on = w ? w.cat : ''; }
-  else if (type === 'about') { about(); on = 'about'; }
+  if (type === 'w') work(id);
+  else if (type === 'c') index(id);
+  else if (type === 'index') index('all');
+  else if (type === 'about') about();
   else home();
-  gnb.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.c === on));
+  document.querySelectorAll('nav a[data-n]').forEach(a => a.classList.toggle('on', a.dataset.n === type));
+  peek.classList.remove('on');
   window.scrollTo(0, 0);
+  reveal();
 }
-window.addEventListener('hashchange', e => { if (!/#(detail|related)$/.test(location.hash)) route(); });
+window.addEventListener('hashchange', route);
 route();
 </script>
 </body>
