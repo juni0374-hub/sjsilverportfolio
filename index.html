@@ -53,9 +53,26 @@ body.home.top.cut header{text-shadow:0 0 14px rgba(0,0,0,.35)}
 .trail{position:absolute;z-index:1;width:clamp(130px,15vw,250px);transform:translate(-50%,-50%) scale(.9);opacity:0;animation:trail 1.5s ease forwards;pointer-events:none}
 @keyframes trail{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}10%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 
+/* ── 홈: AI 영상 ── */
+.motion{padding:clamp(56px,7vw,104px) 0 clamp(24px,3vw,40px)}
+.motion .sec-head{margin-bottom:clamp(20px,2.6vw,36px)}
+.m-wide{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px);padding:0 var(--pad)}
+.m-row{scroll-padding-left:var(--pad);display:flex;gap:clamp(10px,1.2vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(10px,1.2vw,18px) var(--pad) 18px;scrollbar-width:thin}
+.m-row .mv{flex:0 0 clamp(220px,21vw,340px);scroll-snap-align:start}
+.mv{display:block}
+.mv .f{position:relative;background:#111;overflow:hidden}
+.mv video{width:100%;height:auto;display:block}
+.m-wide .mv video{aspect-ratio:16/10;object-fit:cover}
+.m-row .mv video{aspect-ratio:9/16;object-fit:cover}
+.mv .t{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px}
+.mv .t b{font-weight:600}
+.mv .t span{color:var(--sub);white-space:nowrap}
+.mv:hover .t b{text-decoration:underline;text-underline-offset:4px}
+
 /* ── 홈: 인트로 ── */
 .intro{padding:clamp(80px,10vw,160px) var(--pad) clamp(64px,9vw,128px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
-.intro h1{grid-column:1/span 9;font-size:clamp(26px,3.3vw,50px);font-weight:500;line-height:1.38;letter-spacing:-.025em}
+.intro h1{grid-column:1/span 9;font-size:clamp(30px,4.4vw,68px);font-weight:600;line-height:1.18;letter-spacing:-.04em}
+.intro h1 small{display:block;margin-top:22px;font-size:clamp(13px,1.1vw,16px);font-weight:500;letter-spacing:.12em;color:var(--sub)}
 .intro h1 .en{font-size:1.12em;font-style:italic}
 .intro-side{grid-column:10/span 3;font-size:13px;line-height:1.9;color:var(--mid)}
 .intro-side b{display:block;color:var(--ink);font-weight:600}
@@ -173,6 +190,8 @@ footer .big:hover{border-color:var(--ink)}
 .rv.on{opacity:1;transform:none}
 
 @media(max-width:900px){
+  .m-wide{grid-template-columns:1fr}
+  .m-row .mv{flex-basis:62vw}
   .hero-bar .now .role{display:none}
   nav{gap:18px}
   .intro{display:block}
@@ -269,6 +288,22 @@ const HERO_MOBILE = [
   {f:'oise-photo-1.jpg', id:'oise'}
 ];
 const HERO_SPEED = 2200;   /* 컷이 바뀌는 간격 (1000 = 1초) */
+
+/* ============================================================
+   ②-1 첫 화면 바로 아래 AI 영상 — wide: 가로 영상, 나머지는 세로 릴스
+   ============================================================ */
+const MOTION = [
+  {f:'m-alien',   t:'외계인 캐릭터',          d:'2026.09', id:'aliens', wide:true},
+  {f:'m-jidot',   t:'JIDOT ONE DOT 룩북필름', d:'2026.09', id:'jidot',  wide:true},
+  {f:'m-main',    t:'26FW 상단고정 메인 릴스', d:'2026.09', id:'launch'},
+  {f:'m-gta',     t:'나워뎁 대표로 살아남기',  d:'2026.12', id:'nwd-gta'},
+  {f:'m-night',   t:'밤의 콘텐츠',            d:'2026.10', id:'teaser'},
+  {f:'m-teaser',  t:'2nd 드롭 티저',          d:'2026.10', id:'teaser'},
+  {f:'m-puffer',  t:'패딩 릴스',              d:'2026.10', id:'nwd-callout'},
+  {f:'m-callout', t:'디테일 콜아웃',          d:'2026.12', id:'nwd-callout'},
+  {f:'m-bf',      t:'블랙프라이데이',          d:'2026.11', id:'nwd-bf'},
+  {f:'m-binary',  t:'바이너리원 AI 인형',      d:'2026.11', id:'binaryone'}
+];
 
 /* ============================================================
    ③ 홈 대표 작업 — 순서와 배치(열 위치 / 너비 / 위 여백)
@@ -429,11 +464,12 @@ const WORKS = [
     title:'외계인 캐릭터 시리즈', en:'NIGHT.W.D Aliens',
     deck:'나이트워크뎁 옷을 입은 외계인 캐릭터로 풀어낸 26FW 제품 콘텐츠.',
     client:'NIGHTWORKDEPT', season:'26FW', role:'캐릭터 · AI 이미지 제작 · 편집', tools:'Higgsfield · Photoshop',
-    cover:'nwd-alien-6.jpg', hero:{img:'nwd-alien-6.jpg'},
+    cover:'nwd-alien-6.jpg', hero:{video:'m-alien.mp4', poster:'m-alien-poster.jpg'},
     shop:[{t:'나이트워크뎁 브랜드관', u:MUSINSA, s:'무신사'}],
     blocks:[
-      {pair:['nwd-alien-5.jpg','nwd-alien-1.jpg']},
-      {trio:['nwd-alien-2.jpg','nwd-alien-3.jpg','nwd-alien-4.jpg']}
+      {pair:['nwd-alien-6.jpg','nwd-alien-5.jpg']},
+      {pair:['nwd-alien-1.jpg','nwd-alien-2.jpg']},
+      {pair:['nwd-alien-3.jpg','nwd-alien-4.jpg']}
     ]
   },
   {
@@ -441,11 +477,11 @@ const WORKS = [
     title:'2nd 드롭 티저 & 밤의 콘텐츠', en:'Coming Soon',
     deck:'프린터에서 룩북이 출력되는 커밍순 티저, 디바이스 그래픽, 밤의 매장 영상.',
     client:'NIGHTWORKDEPT', season:'2026.10', role:'기획 · AI 이미지/영상 · 편집', tools:'Higgsfield (Seedance 2.5 · Kling 3.0) · Photoshop',
-    cover:'nwd-teaser.jpg', hero:{video:'nwd-teaser.mp4', poster:'nwd-teaser-poster.jpg'},
+    cover:'nwd-teaser.jpg', hero:{video:'m-teaser.mp4', poster:'m-teaser-poster.jpg'},
     shop:[{t:'나이트워크뎁 브랜드관', u:MUSINSA, s:'무신사'}],
     blocks:[
       {pair:['nwd-teaser.jpg','nwd-device-2.jpg']},
-      {tall:'nwd-night.mp4'},
+      {tall:'m-night.mp4'},
       {pair:['nwd-night.jpg','nwd-device-1.jpg']}
     ]
   },
@@ -462,6 +498,7 @@ const WORKS = [
     blocks:[
       {trio:['nwd-callout-1.jpg','nwd-callout-2.jpg','nwd-callout-3.jpg']},
       {pair:['nwd-callout-4.jpg','nwd-callout-5.jpg']},
+      {tall:'m-callout.mp4'},
       {h:'Details'},
       {quad:['nwd-callout-d1.jpg','nwd-callout-d2.jpg','nwd-callout-d3.jpg','nwd-callout-d4.jpg']}
     ]
@@ -471,7 +508,7 @@ const WORKS = [
     title:'나워뎁 대표로 살아남기', en:'Surviving as NWD CEO',
     deck:'대표님을 우리 옷을 입은 게임 캐릭터로 만든, 게임 화면 문법의 브랜드 릴스.',
     client:'NIGHTWORKDEPT', season:'Brand Content', role:'기획 · 캐릭터 · AI 합성 · 편집', tools:'나노바나나 · Higgsfield (Seedance 2.5 · Kling 3.0) · After Effects',
-    cover:'nwd-gta-1.jpg', hero:{video:'nwd-gta.mp4', poster:'nwd-gta-poster.jpg'},
+    cover:'nwd-gta-1.jpg', hero:{video:'m-gta.mp4', poster:'m-gta-poster.jpg'},
     shop:[{t:'나이트워크뎁 브랜드관', u:MUSINSA, s:'무신사'}],
     blocks:[
       {trio:['nwd-gta-1.jpg','nwd-gta-2.jpg','nwd-gta-3.jpg']}
@@ -495,7 +532,7 @@ const WORKS = [
     title:'블랙프라이데이 영수증 캠페인', en:'Black Friday Receipt',
     deck:'길게 늘어진 영수증 한 장으로 세일을 말하는 자사몰 블랙프라이데이 키 비주얼과 릴스.',
     client:'NIGHTWORKDEPT', season:'Black Friday', role:'기획 · AI 비주얼 · 배너 · 릴스', tools:'나노바나나 · Higgsfield (Seedance 2.5 · Kling 3.0) · Photoshop',
-    cover:'nwd-bf-1.jpg', hero:{video:'nwd-bf.mp4', poster:'nwd-bf-poster.jpg'},
+    cover:'nwd-bf-1.jpg', hero:{video:'m-bf.mp4', poster:'m-bf-poster.jpg'},
     shop:[{t:'nightworkdept.co.kr', u:NWDSHOP, s:'자사몰'}],
     blocks:[
       {pair:['nwd-bf-1.jpg','nwd-bf-2.jpg']}
@@ -556,7 +593,7 @@ const WORKS = [
     title:'JIDOT ONE DOT AI 룩북필름', en:'JIDOT — ONE DOT',
     deck:'룩북필름 전체를 AI로 제작했습니다. 이미지는 나노바나나, 영상은 힉스필드 시댄스로 만들었습니다.',
     client:'JIDOT', season:'2026', role:'AI 이미지 · 영상 · 편집', tools:'나노바나나 · Higgsfield (Seedance)',
-    cover:'jidot-5.jpg', hero:{video:'jidot.mp4', poster:'jidot-poster.jpg'}, shop:[],
+    cover:'jidot-5.jpg', hero:{video:'m-jidot.mp4', poster:'m-jidot-poster.jpg'}, shop:[],
     blocks:[
       {pair:['jidot-1.jpg','jidot-2.jpg']},
       {pair:['jidot-3.jpg','jidot-4.jpg']},
@@ -579,7 +616,7 @@ const WORKS = [
     title:'바이너리원 AI 인형 릴스', en:'BINARY ONE',
     deck:'실제 착장 사진을 AI 인형으로 바꿔 만든 릴스 영상.',
     client:'BINARY ONE', season:'2026', role:'AI 이미지 · 영상 · 편집', tools:'Higgsfield',
-    cover:'binary-1.jpg', hero:{video:'binary.mp4', poster:'binary-poster.jpg'}, shop:[],
+    cover:'binary-1.jpg', hero:{video:'m-binary.mp4', poster:'m-binary-poster.jpg'}, shop:[],
     blocks:[
       {pair:['binary-1.jpg','binary-2.jpg']}
     ]
@@ -765,8 +802,13 @@ function home(){
   if (!trail) document.body.classList.add('cut');
   app.innerHTML = `
   ${trail ? heroTrail() : heroCut()}
+  <section class="motion">
+    <div class="sec-head"><span class="cap">AI Motion — 직접 만든 AI 영상</span><span class="cap">누르면 작업으로 이동해요</span></div>
+    <div class="m-wide">${MOTION.filter(m => m.wide).map(motionHTML).join('')}</div>
+    <div class="m-row">${MOTION.filter(m => !m.wide).map(motionHTML).join('')}</div>
+  </section>
   <section class="intro">
-    <h1>AI 모델을 직접 만들어 룩북과 캠페인을 찍고, 로고·그래픽·자사몰까지 브랜드가 고객에게 닿는 <span class="en">visual</span> 전반을 만듭니다.</h1>
+    <h1>AI로 모델을 만들고,<br>시즌을 찍습니다.<small>AI 룩북 · 캠페인 영상 · 그래픽 · 자사몰</small></h1>
     <div class="intro-side rv">
       <b>신주은 Shin Jueun</b>
       AI Visual & Graphic Designer<br>
@@ -791,7 +833,20 @@ function home(){
     ${rows(WORKS)}
   </section>`;
   trail ? startTrail() : startCut();
+  playVisible();
   topState();
+}
+function motionHTML(m){
+  return `<a class="mv" href="#/w/${m.id}"><div class="f"><video src="${m.f}.mp4" poster="${m.f}-poster.jpg" muted loop playsinline preload="none"></video></div><div class="t"><b>${esc(m.t)}</b><span>${m.d}</span></div></a>`;
+}
+let vio;
+function playVisible(){
+  if (vio) vio.disconnect();
+  vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), {threshold:.35});
+  document.querySelectorAll('.mv video').forEach(v => vio.observe(v));
 }
 
 function index(cid){
