@@ -32,8 +32,29 @@ nav{display:flex;gap:28px}
 nav a{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--sub);transition:color .2s}
 nav a:hover,nav a.on{color:var(--ink)}
 
+/* ── 홈: 첫 화면 ── */
+body.home.top header{background:transparent;backdrop-filter:none}
+body.home.top.cut header .logo,body.home.top.cut nav a{color:#fff}
+body.home.top.cut nav a{opacity:.9}
+body.home.top.cut header{text-shadow:0 0 14px rgba(0,0,0,.35)}
+.hero-cut{position:relative;height:100svh;min-height:520px;background:#000;overflow:hidden}
+.hero-cut .sl{position:absolute;inset:0;opacity:0}
+.hero-cut .sl.on{opacity:1}
+.hero-cut .sl img,.hero-cut .sl video{width:100%;height:100%;object-fit:cover}
+.hero-cut::after{content:'';position:absolute;left:0;right:0;bottom:0;height:38%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0))}
+.hero-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3vw,40px);z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:#fff;pointer-events:none}
+.hero-bar .nm{font-size:clamp(44px,10.5vw,180px);font-weight:600;letter-spacing:-.05em;line-height:.82}
+.hero-bar .now{text-align:right;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;max-width:45%}
+.hero-bar .now b{display:block;font-size:14px;letter-spacing:-.01em;text-transform:none;font-weight:500}
+.hero-trail{position:relative;height:100svh;min-height:520px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:crosshair;user-select:none}
+.hero-trail h1{position:relative;z-index:3;font-size:clamp(56px,14vw,240px);font-weight:600;letter-spacing:-.055em;line-height:.85;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hero-trail p{position:relative;z-index:3;margin-top:28px;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hero-trail .hint{position:absolute;bottom:28px;left:0;right:0;z-index:3;color:#fff;mix-blend-mode:difference}
+.trail{position:absolute;z-index:1;width:clamp(130px,15vw,250px);transform:translate(-50%,-50%) scale(.9);opacity:0;animation:trail 1.5s ease forwards;pointer-events:none}
+@keyframes trail{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}10%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+
 /* ── 홈: 인트로 ── */
-.intro{padding:calc(var(--head) + clamp(72px,12vw,180px)) var(--pad) clamp(64px,9vw,128px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
+.intro{padding:clamp(80px,10vw,160px) var(--pad) clamp(64px,9vw,128px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
 .intro h1{grid-column:1/span 9;font-size:clamp(26px,3.3vw,50px);font-weight:500;line-height:1.38;letter-spacing:-.025em}
 .intro h1 .en{font-size:1.12em;font-style:italic}
 .intro-side{grid-column:10/span 3;font-size:13px;line-height:1.9;color:var(--mid)}
@@ -152,6 +173,7 @@ footer .big:hover{border-color:var(--ink)}
 .rv.on{opacity:1;transform:none}
 
 @media(max-width:900px){
+  .hero-bar .now .role{display:none}
   nav{gap:18px}
   .intro{display:block}
   .intro-side{margin-top:32px}
@@ -221,7 +243,35 @@ const NWDSHOP = 'https://nightworkdept.co.kr';
 const P = id => 'https://www.musinsa.com/products/' + id;
 
 /* ============================================================
-   ② 홈 대표 작업 — 순서와 배치(열 위치 / 너비 / 위 여백)
+   ② 홈 첫 화면에 번갈아 나오는 컷 (PC는 가로 이미지, 모바일은 세로 이미지)
+   주소 끝에 ?hero=trail 을 붙이면 '마우스 따라 이미지' 버전으로 바뀌어요.
+   ============================================================ */
+const HERO_PC = [
+  {f:'nwd-campaign-b.mp4', id:'nwd-campaign'},
+  {f:'nwd-scene-1.jpg', id:'scenes'},
+  {f:'jidot.mp4', id:'jidot'},
+  {f:'nwd-27ss-models.jpg', id:'logo-27ss'},
+  {f:'nwd-scene-4.jpg', id:'scenes'},
+  {f:'nwd-campaign-3.jpg', id:'nwd-campaign'},
+  {f:'nwd-web-7.jpg', id:'nwd-web'},
+  {f:'nwd-scene-5.jpg', id:'scenes'},
+  {f:'jidot-3.jpg', id:'jidot'}
+];
+const HERO_MOBILE = [
+  {f:'nwd-main-reel.mp4', id:'launch'},
+  {f:'nwd-lb2-12.jpg', id:'lookbook-2nd'},
+  {f:'nwd-cast-2.jpg', id:'ai-casting'},
+  {f:'nwd-teaser.mp4', id:'teaser'},
+  {f:'nwd-track-3.jpg', id:'tracksuit'},
+  {f:'nwd-campaign-2.jpg', id:'nwd-campaign'},
+  {f:'nwd-alien-6.jpg', id:'aliens'},
+  {f:'nwd-scene-7.jpg', id:'scenes'},
+  {f:'oise-photo-1.jpg', id:'oise'}
+];
+const HERO_SPEED = 2200;   /* 컷이 바뀌는 간격 (1000 = 1초) */
+
+/* ============================================================
+   ③ 홈 대표 작업 — 순서와 배치(열 위치 / 너비 / 위 여백)
    col: 1~12 중 시작 열, span: 차지하는 열 수, top: 위로 띄우는 정도
    ============================================================ */
 const FEATURED = [
@@ -237,7 +287,7 @@ const FEATURED = [
 ];
 
 /* ============================================================
-   ③ 작업 목록 — 위에서부터 01, 02 … 번호가 붙어요.
+   ④ 작업 목록 — 위에서부터 01, 02 … 번호가 붙어요.
    shop: 작업 옆에 보이는 제품 링크
          [{t:'이름', u:'주소', s:'무신사'}] 또는 컬러별로 [{t:'이름', s:'무신사', opts:[['블랙','주소'], ['핑크','주소']]}]
    blocks: text / h / full / pair / trio / quad / five / grid9 / tall / scroll / stats
@@ -602,7 +652,7 @@ const WORKS = [
 ];
 
 /* ============================================================
-   ④ 화면 그리는 코드 — 여기부터는 수정하지 않아도 됩니다
+   ⑤ 화면 그리는 코드 — 여기부터는 수정하지 않아도 됩니다
    ============================================================ */
 const app = document.getElementById('app');
 const peek = document.getElementById('peek');
@@ -635,8 +685,86 @@ function filters(active){
   </div>`;
 }
 
+let heroTimer = null, trailOff = null;
+function stopHero(){
+  clearInterval(heroTimer); heroTimer = null;
+  if (trailOff) { trailOff(); trailOff = null; }
+  document.body.classList.remove('home', 'top', 'cut');
+}
+function topState(){
+  const h = document.querySelector('.hero-cut, .hero-trail');
+  document.body.classList.toggle('top', !!h && window.scrollY < h.offsetHeight - 60);
+}
+window.addEventListener('scroll', topState, {passive:true});
+
+function heroCut(){
+  const list = matchMedia('(max-width:700px)').matches ? HERO_MOBILE : HERO_PC;
+  return `<section class="hero-cut">
+    ${list.map((h, i) => `<a class="sl${i === 0 ? ' on' : ''}" href="#/w/${h.id}">${/\.mp4$/.test(h.f)
+      ? `<video src="${h.f}" muted loop playsinline preload="auto" ${i === 0 ? 'autoplay' : ''}></video>`
+      : `<img src="${h.f}" alt="">`}</a>`).join('')}
+    <div class="hero-bar">
+      <div class="nm">SHIN<br>JUEUN</div>
+      <div class="now"><span id="hn">01 / ${String(list.length).padStart(2,'0')}</span><b id="ht"></b><span class="role">AI Visual & Graphic Designer</span></div>
+    </div>
+  </section>`;
+}
+function startCut(){
+  const list = matchMedia('(max-width:700px)').matches ? HERO_MOBILE : HERO_PC;
+  const sl = [...document.querySelectorAll('.hero-cut .sl')];
+  const hn = document.getElementById('hn'), ht = document.getElementById('ht');
+  let i = 0;
+  const show = n => {
+    sl.forEach((el, k) => {
+      el.classList.toggle('on', k === n);
+      const v = el.querySelector('video');
+      if (v) { if (k === n) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+    });
+    const w = byId(list[n].id);
+    hn.textContent = String(n + 1).padStart(2,'0') + ' / ' + String(list.length).padStart(2,'0');
+    ht.textContent = w ? w.title : '';
+  };
+  show(0);
+  heroTimer = setInterval(() => { i = (i + 1) % sl.length; show(i); }, HERO_SPEED);
+}
+
+function heroTrail(){
+  return `<section class="hero-trail" id="trail">
+    <h1>SHIN<br>JUEUN</h1>
+    <p class="cap">AI Visual & Graphic Designer — 신주은</p>
+    <p class="cap hint">${matchMedia('(hover:hover)').matches ? 'Move your cursor' : ''}</p>
+  </section>`;
+}
+function startTrail(){
+  const box = document.getElementById('trail');
+  const pool = [...new Set(WORKS.map(w => w.cover).concat(FEATURED.map(f => f.media).filter(f => f && !/\.mp4$/.test(f))))];
+  pool.forEach(f => { const im = new Image(); im.src = f; });
+  let k = 0, lx = -999, ly = -999;
+  const drop = (x, y) => {
+    const im = document.createElement('img');
+    im.className = 'trail'; im.src = pool[k++ % pool.length];
+    im.style.left = x + 'px'; im.style.top = y + 'px';
+    box.appendChild(im);
+    setTimeout(() => im.remove(), 1600);
+  };
+  const move = e => {
+    const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.hypot(x - lx, y - ly) > 90) { drop(x, y); lx = x; ly = y; }
+  };
+  box.addEventListener('mousemove', move);
+  let auto = null;
+  if (!matchMedia('(hover:hover)').matches) {
+    auto = setInterval(() => { const r = box.getBoundingClientRect(); drop(r.width * (.15 + Math.random() * .7), r.height * (.15 + Math.random() * .7)); }, 450);
+  }
+  trailOff = () => { box.removeEventListener('mousemove', move); clearInterval(auto); };
+}
+
 function home(){
+  const trail = new URLSearchParams(location.search).get('hero') === 'trail';
+  document.body.classList.add('home');
+  if (!trail) document.body.classList.add('cut');
   app.innerHTML = `
+  ${trail ? heroTrail() : heroCut()}
   <section class="intro">
     <h1>AI 모델을 직접 만들어 룩북과 캠페인을 찍고, 로고·그래픽·자사몰까지 브랜드가 고객에게 닿는 <span class="en">visual</span> 전반을 만듭니다.</h1>
     <div class="intro-side rv">
@@ -662,6 +790,8 @@ function home(){
     <div class="toc-top"><h2>Index<span class="en">전체 작업</span></h2>${filters('all')}</div>
     ${rows(WORKS)}
   </section>`;
+  trail ? startTrail() : startCut();
+  topState();
 }
 
 function index(cid){
@@ -764,6 +894,7 @@ function reveal(){
 }
 
 function route(){
+  stopHero();
   const [, type, id] = (location.hash.replace(/^#/, '') || '/').split('/');
   if (type === 'w') work(id);
   else if (type === 'c') index(id);
@@ -773,6 +904,7 @@ function route(){
   document.querySelectorAll('nav a[data-n]').forEach(a => a.classList.toggle('on', a.dataset.n === type));
   peek.classList.remove('on');
   window.scrollTo(0, 0);
+  topState();
   reveal();
 }
 window.addEventListener('hashchange', route);
