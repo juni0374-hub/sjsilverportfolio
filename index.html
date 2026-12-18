@@ -348,7 +348,7 @@ const WORKS = [
    ============================================================ */
 const app = document.getElementById('app');
 const gnb = document.getElementById('gnb');
-const IMG = f => 'images/' + f;
+const IMG = f => f;
 const catOf = id => CATS.find(c => c.id === id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
