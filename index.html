@@ -47,9 +47,9 @@ body.home.top.cut header{text-shadow:0 0 14px rgba(0,0,0,.35)}
 .hero-bar .now{text-align:right;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;max-width:45%}
 .hero-bar .now b{display:block;font-size:14px;letter-spacing:-.01em;text-transform:none;font-weight:500}
 .hero-trail{position:relative;height:100svh;min-height:520px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:crosshair;user-select:none}
-.hero-trail h1{position:relative;z-index:3;font-size:clamp(56px,14vw,240px);font-weight:600;letter-spacing:-.055em;line-height:.85;color:#fff;mix-blend-mode:difference;pointer-events:none}
-.hero-trail p{position:relative;z-index:3;margin-top:28px;color:#fff;mix-blend-mode:difference;pointer-events:none}
-.hero-trail .hint{position:absolute;bottom:28px;left:0;right:0;z-index:3;color:#fff;mix-blend-mode:difference}
+.hero-trail h1{position:relative;z-index:3;font-size:clamp(56px,14vw,240px);font-weight:700;letter-spacing:-.055em;line-height:.85;color:#111;-webkit-text-stroke:5px #fff;paint-order:stroke fill;pointer-events:none}
+.hero-trail p{position:relative;z-index:3;margin-top:28px;color:#111;background:#fff;padding:5px 10px;pointer-events:none}
+.hero-trail .hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;color:#111;background:#fff;padding:5px 10px}.hero-trail .hint:empty{display:none}
 .trail{position:absolute;z-index:1;width:clamp(130px,15vw,250px);transform:translate(-50%,-50%) scale(.9);opacity:0;animation:trail 1.5s ease forwards;pointer-events:none}
 @keyframes trail{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}10%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 
@@ -244,7 +244,7 @@ const P = id => 'https://www.musinsa.com/products/' + id;
 
 /* ============================================================
    ② 홈 첫 화면에 번갈아 나오는 컷 (PC는 가로 이미지, 모바일은 세로 이미지)
-   주소 끝에 ?hero=trail 을 붙이면 '마우스 따라 이미지' 버전으로 바뀌어요.
+   기본은 '마우스 따라 이미지'이고, 주소 끝에 ?hero=cut 을 붙이면 컷 전환 버전이 나와요.
    ============================================================ */
 const HERO_PC = [
   {f:'nwd-campaign-b.mp4', id:'nwd-campaign'},
@@ -760,7 +760,7 @@ function startTrail(){
 }
 
 function home(){
-  const trail = new URLSearchParams(location.search).get('hero') === 'trail';
+  const trail = new URLSearchParams(location.search).get('hero') !== 'cut';
   document.body.classList.add('home');
   if (!trail) document.body.classList.add('cut');
   app.innerHTML = `
